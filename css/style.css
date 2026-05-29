@@ -1,0 +1,353 @@
+/* =============================================================
+   Самокат — Система оптимизации маршрутов (Минимализм)
+   ============================================================= */
+
+:root {
+    --samokat-pink: #ff2e63;
+    --samokat-pink-light: #fff0f3;
+    --charcoal: #2d3436;
+    --slate: #636e72;
+    --bg-light: #f9f9fb;
+    --white: #ffffff;
+    --border: #e1e4e8;
+    --success: #00b894;
+    --error: #d63031;
+    --warning: #feca57;
+    --samokat-blue: #0066ff;
+    --samokat-blue-dark: #0052cc;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--charcoal);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--samokat-pink);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--slate);
+    font-weight: 500;
+    font-size: 13px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--samokat-pink);
+}
+
+.logout-link {
+    color: var(--error) !important;
+}
+
+/* Page Layout */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--slate);
+    margin-bottom: 6px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--samokat-pink);
+}
+
+.grid-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s;
+}
+
+.btn-primary {
+    background: var(--samokat-pink);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: #e62a5c;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--charcoal);
+}
+
+.btn-outline:hover {
+    background: #f1f3f5;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 11px;
+}
+.btn-full {
+    width: 100%;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--slate);
+    padding: 12px;
+    border-bottom: 2px solid var(--border);
+}
+
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Badges */
+.badge {
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.badge-new { background: var(--samokat-pink-light); color: var(--samokat-pink); }
+.badge-working { background: #e3f2fd; color: #1976d2; }
+.badge-done { background: #e8f5e9; color: var(--success); }
+
+/* Courier View Specifics */
+.order-card {
+    border: 1px solid var(--border);
+    padding: 15px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-info h4 {
+    margin-bottom: 4px;
+}
+
+.order-info p {
+    font-size: 12px;
+    color: var(--slate);
+}
+
+/* Map area */
+#map {
+    height: 400px;
+    width: 100%;
+    background: #eee;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Login */
+.login-screen {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    width: 360px;
+    background: white;
+    padding: 40px;
+    border: 1px solid var(--border);
+}
+
+.order-row-app {
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+}
+
+.order-row-app .address-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--charcoal);
+    margin-bottom: 5px;
+}
+
+.order-row-app .address-meta {
+    font-size: 12px;
+    color: var(--slate);
+    margin-bottom: 15px;
+}
+
+/* =============================================================
+   Темная тема (App Design - Самокат интерфейс курьера)
+   ============================================================= */
+
+body.app-dark {
+    background-color: #121212;
+    color: #ffffff;
+}
+.app-dark header {
+    background-color: #1e1e1e;
+    border-bottom: 1px solid #333;
+}
+.app-dark .card {
+    background-color: #1e1e1e;
+    border: none;
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+}
+.app-dark .card-title {
+    border-bottom: none;
+    color: #ffffff;
+    font-size: 18px;
+    margin-bottom: 15px;
+    padding-bottom: 0;
+}
+.app-dark input, .app-dark select, .app-dark textarea {
+    background-color: #2c2c2c;
+    border: 1px solid #444;
+    color: #ffffff;
+    border-radius: 8px;
+}
+.app-dark label {
+    color: #aaaaaa;
+}
+.app-dark .btn-primary {
+    background: var(--samokat-blue);
+    color: #fff;
+    border-radius: 8px;
+}
+.app-dark .btn-primary:hover {
+    background: var(--samokat-blue-dark);
+}
+.app-dark .btn-outline {
+    border-color: #444;
+    color: #fff;
+}
+.app-dark .btn-outline:hover {
+    background: #2c2c2c;
+}
+.app-dark #map {
+    border: none;
+    border-radius: 12px;
+}
+.app-dark .suggestion-box {
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+}
+.app-dark .badge-working {
+    background: #2c2c2c;
+    color: #ccc;
+}
+.app-dark .order-row-app {
+    background: #222;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #333;
+}
+.app-dark .order-row-app .address-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 5px;
+}
+.app-dark .order-row-app .address-meta {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 15px;
+}
